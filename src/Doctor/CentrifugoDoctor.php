@@ -83,7 +83,7 @@ final readonly class CentrifugoDoctor
     private function serverApi(): CheckResult
     {
         try {
-            $client = $this->container->get(CentrifugoClientInterface::class);
+            $client = $this->resolveClient();
         } catch (\Throwable $e) {
             return $this->failed('server API', CheckCategory::Config, 'cannot build the client: ' . $e->getMessage());
         }
@@ -110,6 +110,15 @@ final readonly class CentrifugoDoctor
             status: CheckStatus::Pass,
             details: sprintf('info answered, %d node(s)', $nodes),
         );
+    }
+
+    /**
+     * The container is application code: what it returns for the id is checked,
+     * not assumed.
+     */
+    private function resolveClient(): mixed
+    {
+        return $this->container->get(CentrifugoClientInterface::class);
     }
 
     private function tokenRoundTrip(): CheckResult

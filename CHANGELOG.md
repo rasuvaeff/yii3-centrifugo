@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- The doctor reads the client from the container as `mixed`, so Psalm 7.24
+  accepts the runtime type guard. No behaviour change.
+
 ## 1.1.1 — 2026-11-22
 
 - **Changed:** PHP 8.6 is supported: the `php` constraint is widened to
